@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet & Fruit Bouquet | Сладкие и новогодние букеты на заказ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e8637a;
+            --primary-hover: #d44d64;
+            --secondary: #6b8e23;
+            --bg-light: #fff8f9;
+            --card-bg: #ffffff;
+            --text-main: #2d2d2d;
+            --text-muted: #666666;
+            --shadow: 0 10px 30px rgba(232, 99, 122, 0.12);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffedf0 100%);
+            padding: 60px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg-light);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(232, 99, 122, 0.15);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #2c2c2c;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(232, 99, 122, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(232, 99, 122, 0.5);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        /* Catalog Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(232, 99, 122, 0.18);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            overflow: hidden;
+        }
+
+        .card-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(4px);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            z-index: 2;
+        }
+
+        .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 15px;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .order-btn {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .order-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 30px 20px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Contacts */
+        .contact-box {
+            background: linear-gradient(135deg, #ffffff 0%, #fff0f3 100%);
+            border-radius: var(--radius);
+            padding: 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Banner -->
+    <header>
+        <span class="badge">Ручная работа</span>
+        <h1>Вкусные подарочные боксы и букеты</h1>
+        <p>Создаём стильные подарочные наборы из свежих мандаринов, орехов, премиального шоколада и хвои. Идеальный подарок на любой праздник!</p>
+        <a href="#catalog" class="cta-btn">Выбрать букет</a>
+    </header>
+
+    <div class="container">
+        <!-- Catalog Section -->
+        <section id="catalog">
+            <div class="section-title">
+                <h2>Каталог композиций</h2>
+                <p>Все наборы собираются из свежайших ингредиентов перед доставкой</p>
+            </div>
+
+            <div class="grid">
+                <!-- Card 1 -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="photo_2026-12-07_23-03-07.jpg" alt="Праздничный микс с шампанским" class="card-img">
+                        <span class="card-tag">Хит продаж</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Праздничный Премиум</h3>
+                        <p class="card-desc">Роскошный бокс со свежими мандаринами, грецкими и кедровыми орехами, корицей, плиточным шоколадом Ritter Sport, игристым напитком и живой хвоей.</p>
+                        <div class="card-footer">
+                            <span class="price">2 000 ₽</span>
+                            <button class="order-btn" onclick="order('Праздничный Премиум')">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="photo_2026-12-07_23-03-15.jpg" alt="Уютный зимний набор" class="card-img">
+                        <span class="card-tag">Уютный</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Зимний Уют</h3>
+                        <p class="card-desc">Милая композиция с ароматом хвои: сочные мандарины, классический шоколад «Белочка», баночка десерта и елочные игрушки.</p>
+                        <div class="card-footer">
+                            <span class="price">1 500 ₽</span>
+                            <button class="order-btn" onclick="order('Зимний Уют')">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="photo_2026-12-07_23-03-18.jpg" alt="Ореховый бокс" class="card-img">
+                        <span class="card-tag">Полезный</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Ореховое Изобилие</h3>
+                        <p class="card-desc">Питательный и стильный бокс с премиальным макадамия, пеканом, кешью, миндалем, фундуком, семечками и шоколадными звёздочками.</p>
+                        <div class="card-footer">
+                            <span class="price">1 800 ₽</span>
+                            <button class="order-btn" onclick="order('Ореховое Изобилие')">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="photo_2026-12-07_23-03-25.jpg" alt="Черничный Milka бокс" class="card-img">
+                        <span class="card-tag">Сладкоежкам</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Черничный Milka Box</h3>
+                        <p class="card-desc">Нежный фиолетовый бокс с игристым, сладостями Milka, Milky Way, новогодними шарами и веточками душистой ели.</p>
+                        <div class="card-footer">
+                            <span class="price">1 900 ₽</span>
+                            <button class="order-btn" onclick="order('Черничный Milka Box')">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 (Added from Web inspiration) -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.pexels.com/photos/32397280/pexels-photo-32397280/free-photo-of-assorted-chocolate-covered-strawberries-with-flowers.jpeg" alt="Клубничный рай в шоколаде" class="card-img">
+                        <span class="card-tag">Премиум хит</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Клубничный Рай с Цветами</h3>
+                        <p class="card-desc">Элитный подарочный набор со свежей отборной клубникой в бельгийском белом и молочном шоколаде, дополненный свежими цветами.</p>
+                        <div class="card-footer">
+                            <span class="price">1 950 ₽</span>
+                            <button class="order-btn" onclick="order('Клубничный Рай с Цветами')">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 (Added from Web inspiration) -->
+                <div class="card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.pexels.com/photos/35032027/pexels-photo-35032027/free-photo-of-festive-chocolate-dipped-strawberries-gift-box.jpeg" alt="Праздничный набор клубники" class="card-img">
+                        <span class="card-tag">Подарочный</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Шоколадная Сказка</h3>
+                        <p class="card-desc">Изысканный подарочный бокс с клубникой в шоколаде с изящным декором, ореховой крошкой и кокосовой стружкой.</p>
+                        <div class="card-footer">
+                            <span class="price">1 750 ₽</span>
+                            <button class="order-btn" onclick="order('Шоколадная Сказка')">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advantages Section -->
+        <section class="features">
+            <div class="feature-item">
+                <div class="feature-icon">🍊</div>
+                <h3>Свежие ингредиенты</h3>
+                <p>Закупаем отборные фрукты, орехи и сладости индивидуально под каждый заказ.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🚀</div>
+                <h3>Быстрая доставка</h3>
+                <p>Доставим аккуратно курьером прямо к дверям точно в указанное время.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🎁</div>
+                <h3>Праздничное оформление</h3>
+                <p>Красивые шляпные коробки, ленты и возможность добавить персональную открытку.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contacts" class="contact-box">
+            <h2>Остались вопросы или хотите индивидуальный заказ?</h2>
+            <p>Свяжитесь со мной любым удобным способом, и мы подробно обсудим все детали вашего подарка!</p>
+            <div class="contact-links">
+                <a href="https://wa.me/79043227754" target="_blank" class="social-link" style="color: #25D366;">
+                    💬 WhatsApp
+                </a>
+                <a href="https://t.me/+79043227754" target="_blank" class="social-link" style="color: #0088cc;">
+                    ✈️ Telegram
+                </a>
+                <a href="tel:+79043227754" class="social-link" style="color: var(--primary);">
+                    📞 8 (904) 322-77-54
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2026 Sweet & Fruit Bouquets. Все права защищены.</p>
+    </footer>
+
+    <script>
+        function order(bouquetName) {
+            const phone = "79043227754"; // Номер WhatsApp
+            const message = encodeURIComponent(`Здравствуйте! Хочу заказать бокс/букет "${bouquetName}".`);
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
